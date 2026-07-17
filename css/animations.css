@@ -1,0 +1,82 @@
+/* =========================================================
+   ANIMACIONES GENERALES - Invitación Ángela & Walter
+========================================================= */
+
+/* 
+   Aparecer lentamente (Fade In + Subida suave)
+   Ideal para los textos de las secciones al hacer scroll
+*/
+.fade-in {
+    animation: fadeIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 
+   Desaparecer suavemente
+   Útil para ocultar la sección del sobre tras abrirse
+*/
+.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* 
+   Efecto flotante continuo (Loop)
+   Asignado al texto indicativo o elementos decorativos
+*/
+.float {
+    animation: floating 2.5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* =================================================
+   ANIMACIONES DE INTERACCIÓN DEL SOBRE
+================================================= */
+
+/* 
+   Cuando se activa la apertura mediante JavaScript:
+   La carta se desliza majestuosamente hacia arriba
+*/
+.envelope-open .letter {
+    transform: translateY(-140px);
+    z-index: 4; /* Sube por encima de la parte frontal del sobre */
+}
+
+/*
+   El sello de lacre se desvanece y se encoge elegantemente
+*/
+.envelope-open .seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none; /* Evita que siga recibiendo pulsaciones */
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* 
+   Asignamos la animación flotante directamente al texto de ayuda del sobre
+*/
+.open-text {
+    animation: floating 2s ease-in-out infinite;
+}

@@ -1,0 +1,53 @@
+/* =========================================================
+   FLEX WEDDING INVITATION - Ángela & Walter
+   VARIABLES GLOBALES DEL DISEÑO (Mobile First)
+========================================================= */
+
+:root {
+    /* =========================
+       COLORES PRINCIPALES
+    ========================= */
+    --color-cream: #F8F5F2;       /* Fondo principal tipo papel elegante */
+    --color-gold: #C8A75A;        /* Color de lujo para detalles y acentos */
+    --color-dark: #2C2C2C;        /* Texto principal (alto contraste y legibilidad) */
+    --color-white: #FFFFFF;       /* Blanco puro para tarjetas internas y carta */
+    --color-red: #8E1F2F;         /* Tono vino/vestido para detalles pasionales */
+    --color-gray-suit: #757575;   /* Gris del traje para textos secundarios */
+
+    /* Colores específicos del Sobre (Simulación de pliegues de papel) */
+    --color-envelope-back: #EDE4D8;
+    --color-envelope-front: #E6D8C8;
+
+    /* =========================
+       TIPOGRAFÍAS
+    ========================= */
+    --font-script: "Great Vibes", cursive;     /* Nombres de los novios */
+    --font-title: "Cormorant Garamond", serif; /* Títulos elegantes y secciones */
+    --font-body: "Poppins", sans-serif;        /* Texto informativo y lectura limpia */
+
+    /* =========================
+       TAMAÑOS DE TEXTO (Adaptables a móvil)
+    ========================= */
+    --text-small: 0.85rem;
+    --text-normal: 1rem;
+    --text-medium: 1.5rem;
+    
+    /* Tamaños fluidos: min, valor ideal según pantalla, max */
+    --text-large: clamp(2rem, 6vw, 3rem);
+    --text-names: clamp(3rem, 12vw, 4.5rem); 
+
+    /* =========================
+       ESPACIADOS
+    ========================= */
+    --space-small: 10px;
+    --space-medium: 20px;
+    --space-large: 40px;
+
+    /* =========================
+       EFECTOS Y ANIMACIONES
+    ========================= */
+    --shadow-soft: 0 10px 30px rgba(44, 44, 44, 0.08); /* Sombra suave no invasiva */
+    --shadow-envelope: 0 15px 35px rgba(0, 0, 0, 0.12);
+    --radius: 20px;
+    --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Transición más fluida en pantallas táctiles */
+}

@@ -1,0 +1,831 @@
+/* =========================================================
+   ESTILOS GENERALES - Invitación Ángela & Walter
+========================================================= */
+
+/* Importamos variables */
+@import url("./variables.css");
+
+/* =========================
+   RESET GENERAL
+========================= */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   CONFIGURACIÓN PRINCIPAL
+========================= */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-cream);
+    color: var(--color-dark);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================
+   SECCIONES (Mobile Viewport)
+========================= */
+section {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh; /* Altura dinámica exacta para navegadores móviles */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* =========================
+   TIPOGRAFÍAS Y TÍTULOS
+========================= */
+h1, h2 {
+    font-family: var(--font-title);
+    font-weight: 400;
+}
+
+.names {
+    font-family: var(--font-script);
+    color: var(--color-gold);
+    font-size: var(--text-names);
+    line-height: 1.2;
+}
+
+.small-text {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 30px;
+    background: var(--color-gold);
+    color: var(--color-white);
+    font-size: var(--text-normal);
+    text-decoration: none;
+    border-radius: 50px;
+    transition: var(--transition);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent; /* Elimina destello azul en móviles */
+}
+
+.btn:hover, .btn:active {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+}
+
+
+
+/* =================================================
+   SOBRE DE INVITACIÓN (Optimizado sin desbordamientos)
+================================================= */
+
+#envelope-section {
+    background: var(--color-cream);
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* El contenedor ahora es el límite estricto del sobre */
+.envelope-container {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 230px;
+    background: var(--color-envelope-back, #EDE4D8);
+    border-radius: 12px;
+    box-shadow: var(--shadow-envelope, 0 15px 35px rgba(0, 0, 0, 0.12));
+    cursor: pointer;
+    overflow: hidden; /* ¡ESTO EVITA QUE LA CARTA SE SALGA POR ABAJO O ARRIBA! */
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.5s ease;
+}
+
+/* Carta interna: Oculta y centrada al inicio */
+.letter {
+    position: absolute;
+    top: 10px;
+    left: 5%;
+    width: 90%;
+    height: calc(100% - 20px); /* Ajustada perfectamente al interior */
+    padding: 20px 15px;
+    background: var(--color-white, #ffffff);
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    
+    /* Estado inicial: un poco hacia abajo y transparente */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+    z-index: 2;
+}
+
+/* La solapa delantera que simula el diseño del sobre */
+.envelope-front {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-envelope-front, #E6D8C8);
+    /* Un diseño poligonal que tapa la carta recreando las solapas */
+    clip-path: polygon(0% 0%, 100% 0%, 100% 40%, 50% 65%, 0% 40%);
+    z-index: 3;
+    transition: transform 0.8s ease, opacity 0.6s ease;
+}
+
+/* Sello de lacre central */
+.seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65px;
+    height: 65px;
+    background: var(--color-gold);
+    color: var(--color-white, #ffffff);
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: var(--shadow-soft);
+    z-index: 4;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* =================================================
+   LOGICA DE APERTURA (Cambios en las clases)
+================================================= */
+
+/* 1. El sobre se expande ligeramente al abrirse */
+.envelope-open {
+    overflow: visible; /* Permitimos que la carta salga ahora que está activa */
+}
+
+/* 2. La solapa delantera cae o se desvanece suavemente */
+.envelope-open .envelope-front {
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+/* 3. El sello se encoge y desaparece */
+.envelope-open .seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+}
+
+/* 4. La carta se vuelve visible y se eleva de forma limpia */
+.envelope-open .letter {
+    opacity: 1;
+    transform: translateY(-80px); /* Ajusta este valor si quieres que suba más o menos */
+    height: auto;
+    min-height: 120%; /* Permite que la carta sea más alta que el sobre al salir */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* =========================================================
+   PANTALLA DE CARGA (Loader Premium)
+========================================================= */
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh; /* Altura dinámica exacta para el navegador móvil */
+    background-color: var(--color-cream);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Por encima de absolutamente todo el sitio */
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s ease;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-initials {
+    font-family: var(--font-script);
+    color: var(--color-gold);
+    font-size: calc(var(--text-names) * 0.9); /* Escala proporcional al tamaño de los nombres */
+    display: block;
+    letter-spacing: 2px;
+    
+    /* Animación elegante que hace que las iniciales respiren */
+    animation: loaderPulse 2s ease-in-out infinite;
+}
+
+/* Decoración opcional: una línea fina dorada debajo de las iniciales */
+.loader-content::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--color-gold);
+    margin: 15px auto 0;
+    opacity: 0.6;
+}
+
+/* =========================================================
+   ANIMACIONES DEL LOADER
+========================================================= */
+
+@keyframes loaderPulse {
+    0%, 100% {
+        transform: scale(0.98);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.02);
+        opacity: 1;
+    }
+}
+
+/* Clase que aplicaremos con JavaScript en loader.js para quitarlo */
+#loader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* =========================================================
+   CUERPO DE LA INVITACIÓN (Secciones posteriores)
+========================================================= */
+
+/* =========================================================
+   SECCIÓN ¿DÓNDE Y CUÁNDO? (Limpieza y Optimización)
+========================================================= */
+
+/* Centralizamos todo el contenedor en un solo bloque sin repetir */
+#details {
+    background: linear-gradient(to bottom, #fcfbfa, #f4f6f2); /* Transición hacia tono herbal suave */
+    padding: 60px 0; /* Espaciado arriba y abajo de la sección */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Contenedor interno que limita el ancho en las pantallas de los celulares */
+.details-container {
+    width: 90%;
+    max-width: 400px; /* Tamaño ideal para que en ningún móvil se vea gigante o estirado */
+    text-align: center;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Esto le da una separación perfecta y automática a tus 3 tarjetas */
+}
+
+/* Optimizamos los otros contenedores de tu web para que mantengan la misma simetría */
+.hero-content, .rsvp-content {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    padding: 30px 20px;
+    margin: 0 auto;
+}
+
+/* --- Portada (#hero) --- */
+#hero {
+    background: linear-gradient(rgba(248, 245, 242, 0.9), rgba(248, 245, 242, 0.9)), 
+                url('../img/fondo-textura.jpg') center/cover no-repeat; /* Opcional por si ponen fondo */
+}
+
+#hero .names {
+    font-size: calc(var(--text-names) * 1.1);
+    margin: 20px 0;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: var(--color-gold);
+    border: none;
+    margin: 15px auto;
+}
+
+.hero-date {
+    font-family: var(--font-title);
+    font-size: var(--text-medium);
+    color: var(--color-dark);
+    letter-spacing: 1px;
+}
+
+.hero-phrase {
+    font-style: italic;
+    font-size: var(--text-small);
+    color: var(--color-gray-suit);
+    margin-top: 30px;
+}
+
+.scroll-indicator {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: var(--color-gold);
+}
+
+
+
+.section-title {
+    color: var(--color-red); /* Usamos el color del vestido/detalles para acentuar títulos */
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: var(--text-medium);
+}
+
+/* =========================================================
+   ESTILOS DE TARJETAS (Fusión y Resalte Premium)
+========================================================= */
+
+.card {
+    background: #ffffff; /* Blanco puro para que resalte sobre el fondo crema/herbal */
+    border-left: 3px solid #7d9472; /* El detalle verde oliva que conecta con tus hojas */
+    border-radius: var(--radius);
+    padding: 25px 20px;
+    box-shadow: var(--shadow-soft);
+    width: 100%;
+    box-sizing: border-box; /* Evita que el padding deforme el ancho en celulares */
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Efecto al tocar o pasar el dedo en el celular */
+.card:active, .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(125, 148, 114, 0.15);
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.card h3 {
+    font-family: var(--font-title);
+    color: var(--color-dark);
+    margin-top: 5px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    font-size: var(--text-small);
+    color: var(--color-gray-suit);
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+/* Quitamos el margen inferior al último párrafo dentro de la tarjeta si tiene un botón abajo */
+.card p:last-of-type {
+    margin-bottom: 12px;
+}
+
+/* =========================================================
+   TARJETA ESPECIAL: CÓDIGO DE VESTIMENTA (Dorado)
+========================================================= */
+.card-dress-code {
+    border-left: 3px solid var(--color-gold, #d4af37) !important; /* Hito dorado para diferenciarlo */
+    background: linear-gradient(to bottom right, #ffffff, #fdfbfa);
+}
+
+.card-dress-code p:first-of-type {
+    font-weight: bold;
+    color: var(--color-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-small {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+/* --- Confirmación (#rsvp) --- */
+#rsvp {
+    background-color: var(--color-cream);
+}
+
+#rsvp p {
+    font-size: var(--text-normal);
+    color: var(--color-dark);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   BOTÓN DE MÚSICA FLOTANTE
+========================================================= */
+.music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    background: var(--color-gold);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+    cursor: pointer;
+    transition: var(--transition);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.music-btn.paused {
+    background: var(--color-gray-suit);
+    opacity: 0.7;
+}
+
+.music-btn.playing .music-icon {
+    animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+/* =========================================================
+   GALERÍA DE FOTOS (Diseñado para móviles)
+========================================================= */
+#gallery {
+    background-color: var(--color-cream);
+    padding: 60px 0;
+}
+
+.gallery-container {
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   GALERÍA DE FOTOS (Estilo Cine / Carrusel Táctil)
+========================================================= */
+#gallery {
+    background-color: var(--color-cream);
+    padding: 60px 0;
+    overflow: hidden; /* Evita que el carrusel rompa el ancho de la web */
+}
+
+.gallery-container {
+    width: 100%; /* Aprovecha todo el ancho del celular */
+    text-align: center;
+}
+
+.gallery-subtitle {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--color-gray-suit);
+    margin-bottom: 25px;
+}
+
+/* El truco del scroll horizontal fluido */
+.gallery-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* Permite scroll horizontal */
+    scroll-snap-type: x mandatory; /* Hace que las fotos "imanten" al centrarse */
+    padding: 10px 25px 25px 25px;
+    
+    /* Oculta la barra de scroll fea en Android e iOS */
+    scrollbar-width: none; 
+    -webkit-overflow-scrolling: touch; /* Suavidad extrema en iPhone */
+}
+
+.gallery-slider::-webkit-scrollbar {
+    display: none; /* Oculta barra en Chrome/Safari */
+}
+
+.gallery-slide {
+    flex: 0 0 75%; /* Cada foto toma el 75% del ancho de la pantalla, dejando ver un pedazo de la otra */
+    scroll-snap-align: center;
+    background: var(--color-white);
+    padding: 12px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.4s ease;
+}
+
+.gallery-slide img {
+    width: 100%;
+    aspect-ratio: 3 / 4; /* Proporción vertical perfecta para fotos de celular */
+    object-fit: cover;
+    border-radius: calc(var(--radius) - 4px);
+}
+
+.slide-caption {
+    display: block;
+    font-family: var(--font-script); /* Tu tipografía cursiva elegante */
+    color: var(--color-gold);
+    font-size: 1.3rem;
+    margin-top: 12px;
+}
+
+.gallery-hint {
+    font-size: 0.75rem;
+    color: var(--color-gray-suit);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    opacity: 0.7;
+    animation: loaderPulse 2s ease-in-out infinite; /* Reutiliza el parpadeo suave */
+}
+
+
+/* =========================================================
+   ANIMACIÓN INTERACTIVA AL SCROLL (Scroll Reveal)
+========================================================= */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================================
+   ESTADOS DE VISIBILIDAD CRUCIALES
+========================================================= */
+
+.hidden {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.fade-in {
+    animation: fadeInAnimation 0.8s ease forwards;
+}
+
+@keyframes fadeInAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   CUENTA REGRESIVA (Premium Minimal)
+========================================================= */
+#countdown-section {
+    background-color: var(--color-white);
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.countdown-container {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.countdown-title {
+    font-family: var(--font-title);
+    color: var(--color-dark);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.countdown-grid {
+    display: table; /* Estructura limpia compatible con Weasyprint/Móviles sin desajustes */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.countdown-box {
+    display: table-cell;
+    width: 25%;
+    padding: 10px 5px;
+    text-align: center;
+}
+
+.countdown-number {
+    display: block;
+    font-family: var(--font-title);
+    color: var(--color-gold);
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.countdown-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-gray-suit);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.countdown-footer {
+    font-style: italic;
+    font-size: var(--text-small);
+    color: var(--color-gray-suit);
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   COMPACTAR EL ESPACIO ENTRE CONTADOR Y UBICACIÓN
+========================================================= */
+
+/* Reduce el espacio inferior del contenedor del contador */
+#countdown-container {
+    padding-bottom: 20px; /* Bajamos de 60px o 80px a solo 20px */
+    margin-bottom: 0;
+}
+
+/* Reduce el espacio superior de la sección ¿Dónde y Cuándo? */
+#where-when {
+    padding-top: 25px; /* Evita que la sección empiece muy abajo */
+    background-color: transparent;
+}
+
+/* =========================================================
+   EL SEPARADOR ELEGANTE (Une ambos bloques visualmente)
+========================================================= */
+.wedding-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 300px;
+    opacity: 0.8;
+}
+
+.separator-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.4), transparent);
+}
+
+.separator-icon {
+    font-size: 0.9rem;
+    color: var(--color-gold, #d4af37);
+    letter-spacing: 2px;
+}
+
+.wedding-phrase-bridge {
+    font-family: var(--font-script); /* Tu fuente cursiva */
+    color: var(--color-gold, #d4af37);
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 15px 0;
+    font-style: italic;
+    padding: 0 20px;
+}
+
+/* =========================================================
+   EFECTO DE PÉTALOS FLOTANTES (PORTADA)
+========================================================= */
+
+#hero {
+    position: relative;
+    overflow: hidden; /* Evita que los pétalos se salgan de la portada */
+}
+
+#petals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Clave: los invitados pueden hacer scroll encima sin problemas */
+    z-index: 1;
+}
+
+/* Ponemos el contenido del hero por encima de los pétalos de fondo */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Estructura base de la hoja verde orgánica */
+.petal {
+    position: absolute;
+    /* Degradado verde oliva/bosque sutil con iluminación */
+    background: linear-gradient(135deg, #7d9472, #53624c); 
+    /* Forma de hoja perfecta y estilizada */
+    border-radius: 100% 0 100% 0; 
+    opacity: 0.85;
+    /* Añadimos una sutil nervadura o relieve en la hoja */
+    box-shadow: inset -2px 2px 4px rgba(255, 255, 255, 0.2), 2px 2px 5px rgba(0, 0, 0, 0.15);
+    animation: caerYFlotar linear infinite;
+    top: -20px;
+}
+
+/* =========================================================
+   ANIMACIÓN DE CAÍDA Y ROTACIÓN EN MÓVILES
+========================================================= */
+@keyframes caerYFlotar {
+    0% {
+        top: -50px;
+        transform: translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        top: 100%; /* Cae hasta el fondo del hero */
+        transform: translateX(80px) rotate(450deg); /* Se desplaza de lado y gira sobre su eje */
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   ESTADOS DE REVELACIÓN (Fuerza Bruta Premium)
+========================================================= */
+.scroll-reveal {
+    opacity: 0 !important;
+    transform: translateY(60px) scale(0.95) !important; /* Más abajo y más pequeña para que el cambio sea drástico */
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Cuando el JavaScript le añade la clase '.active' */
+.scroll-reveal.active {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important; /* Regresa a su tamaño y posición original */
+}
+
+/* =========================================================
+   DETALLES VISUALES DE FONDO (Hojas y Texturas)
+========================================================= */
+
+
+/* Transformación total de la sección de confirmación de asistencia (RSVP) */
+#rsvp {
+    background-color: #53624c; /* El mismo verde bosque elegante de las hojas */
+    color: #ffffff;
+    padding: 80px 20px 60px 20px;
+    position: relative;
+}
+
+/* Forzamos a que los textos y títulos dentro de RSVP combinen con el fondo oscuro */
+#rsvp .section-title, #rsvp p, #rsvp h3 {
+    color: #ffffff !important;
+}
+
+/* Separador curvo/orgánico superior para que el fondo verde no corte en seco */
+#rsvp::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background-color: #53624c;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0; /* Crea una onda curva elegante */
+}
+
+/* Pequeño detalle botánico flotando en el fondo del contenedor global */
+#invitation-content::after {
+    content: "🌿";
+    position: absolute;
+    bottom: 40px;
+    right: 25px;
+    font-size: 3rem;
+    opacity: 0.15; /* Súper transparente para que no compita con el texto */
+    transform: rotate(-15deg);
+    pointer-events: none;
+}

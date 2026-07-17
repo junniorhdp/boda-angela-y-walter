@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ángela & Walter | Nuestra Boda</title>
+
+    <!-- Fuentes elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS (El orden importa: primero variables, luego estilos y al final responsive) -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =================================================
+         PANTALLA DE CARGA (Opcional pero recomendada para móvil)
+    ================================================== -->
+    <div id="loader">
+        <div class="loader-content">
+            <span class="loader-initials">A & W</span>
+        </div>
+    </div>
+
+    <!-- =================================================
+         PANTALLA DE APERTURA DEL SOBRE
+    ================================================== -->
+    <section id="envelope-section">
+        <!-- Sobre completo -->
+        <div class="envelope-container" id="envelope">
+            
+            <!-- Parte trasera del sobre -->
+            <div class="envelope-back"></div>
+
+            <!-- Carta que sale del sobre -->
+            <div class="letter">
+                <p class="small-text">Nuestra historia</p>
+                <h1 class="names">
+                    Angela <br> & <br> Walter
+                </h1>
+                <p>Nos Casamos</p>
+            </div>
+
+            <!-- Parte delantera del sobre -->
+            <div class="envelope-front"></div>
+
+            <!-- Sello -->
+            <div class="seal" id="seal">
+                A ♥ W
+            </div>
+        </div>
+
+        <!-- Texto inferior -->
+        <p class="open-text">Toca para abrir</p>
+    </section>
+
+
+
+
+
+
+
+    <!-- =================================================
+     BOTÓN DE MÚSICA FLOTANTE Y AUDIO ONDAS
+================================================== -->
+<button id="music-btn" class="music-btn" aria-label="Controlar música">
+    <span class="music-icon">🎵</span>
+</button>
+<audio id="bg-music" loop src="audio/Ricchi E Poveri - Será porque te amo [letra  vídeo].mp3"></audio>
+
+
+<!-- 
+  ===========================================================
+  ¡ESTA ES LA CLAVE! 
+  Envolvemos todo en este contenedor oculto para que no pise al sobre
+  ===========================================================
+-->
+<div id="invitation-content" class="hidden">
+
+
+<!-- =================================================
+         1. PORTADA PRINCIPAL (Lo primero que se ve)
+    ================================================== -->
+    <section id="hero">
+
+    <!-- Este contenedor albergará los pétalos animados -->
+    <div id="petals-container"></div>
+        <div class="hero-content fade-in">
+            <p class="small-text">¡Nos Casamos!</p>
+            <h1 class="names">Ángela & Walter</h1>
+            <hr class="divider">
+            <p class="hero-date">5 • Agosto • 2026</p>
+            <p class="hero-phrase">"Hay historias de amor que se escriben para siempre, y la nuestra es una de ellas."</p>
+            <div class="scroll-indicator float">↓ Desliza para ver más</div>
+        </div>
+    </section>
+
+    <!-- =================================================
+         2. CUENTA REGRESIVA (Conecta de inmediato con la emoción)
+    ================================================== -->
+    <section id="countdown-section" class="scroll-reveal">
+        <div class="countdown-container">
+            <h2 class="countdown-title">Faltan Muy Pocos Días</h2>
+            
+            <div id="countdown" class="countdown-grid">
+                <div class="countdown-box">
+                    <span id="days" class="countdown-number">00</span>
+                    <span class="countdown-label">Días</span>
+                </div>
+                <div class="countdown-box">
+                    <span id="hours" class="countdown-number">00</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-box">
+                    <span id="minutes" class="countdown-number">00</span>
+                    <span class="countdown-label">Min</span>
+                </div>
+                <div class="countdown-box">
+                    <span id="seconds" class="countdown-number">00</span>
+                    <span class="countdown-label">Seg</span>
+                </div>
+            </div>
+            
+            <p class="countdown-footer">¡Prepárate para compartir con nosotros!</p>
+        </div>
+    </section>
+
+
+    <!-- ========================================================
+     ELEMENTO PUENTE: Rompe el vacío sin ocupar espacio real
+========================================================= -->
+<div class="wedding-separator">
+    <span class="separator-line"></span>
+    <span class="separator-icon"><p class="wedding-phrase-bridge">Cada segundo cuenta para el día en que uniremos nuestras vidas...</p></span>
+    <span class="separator-line"></span>
+</div>
+
+  <!-- =================================================
+     3. UBICACIÓN Y HORARIOS (Información Completa)
+================================================== -->
+<section id="details" class="scroll-reveal">
+    <div class="details-container">
+        <h2 class="section-title">¿Dónde y Cuándo?</h2>
+        <p class="details-subtitle">Te compartimos los detalles para acompañarnos en nuestro gran día</p>
+        
+        <div class="details-grid">
+            <!-- TARJETA 1: CEREMONIA -->
+            <div class="card">
+                <div class="card-icon">⛪</div>
+                <h3>Ceremonia Religiosa</h3>
+                <p class="time">Hora: 4:00 PM</p>
+                <p class="place">Capilla Las Lomas<br>Nuestra Señora del Camino</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Capilla+Las+Lomas+Nuestra+Señora+del+Camino" target="_blank" class="btn btn-small">Ver mapa</a>
+            </div>
+
+            <!-- TARJETA 2: RECEPCIÓN -->
+            <div class="card">
+                <div class="card-icon">🥂</div>
+                <h3>Recepción y Fiesta</h3>
+                <p class="time">Hora: 6:00 PM</p>
+                <p class="place">Salón de Eventos Las Lomas<br>(En las mismas instalaciones)</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Capilla+Las+Lomas+Nuestra+Señora+del+Camino" target="_blank" class="btn btn-small">Cómo llegar</a>
+            </div>
+
+            <!-- TARJETA 3: CÓDIGO DE VESTIMENTA -->
+            <div class="card card-dress-code">
+                <div class="card-icon">✨</div>
+                <h3>Código de Vestimenta</h3>
+                <p class="dress-type">Formal / Traje Coctel</p>
+                <p class="dress-note">Sugerencia: Reservar el color blanco exclusivamente para la novia 🤍</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     GALERÍA DE FOTOS (Carrusel Horizontal Interactivo)
+================================================== -->
+<section id="gallery" class="scroll-reveal">
+    <div class="gallery-container">
+        <h2 class="section-title">Nuestros Momentos</h2>
+        <p class="gallery-subtitle">Un pedacito de nuestra historia...</p>
+        
+        <!-- Contenedor deslizable de lado a lado -->
+        <div class="gallery-slider">
+    <div class="gallery-slide">
+        <!-- Limpiamos el link para dejar solo la URL directa de Freepik -->
+        <img src="https://img.freepik.com/fotos-premium/compartiendo-momento-magico-juntos-foto-joven-pareja-carinosa-compartiendo-beso-al-atardecer_590464-37054.jpg?w=2000" alt="Momento 1" loading="lazy">
+        <span class="slide-caption">Donde todo comenzó ✨</span>
+    </div>
+    <div class="gallery-slide">
+        <img src="https://cdn0.bodas.com.mx/article-vendor/9885/3_2/1280/jpg/dhp-6156-copia_5_139885-159531205943923.jpeg" alt="Momento 2" loading="lazy">
+        <span class="slide-caption">Nuestro viaje favorito ✈️</span>
+    </div>
+    <div class="gallery-slide">
+        <img src="https://img.magnific.com/fotos-premium/joven-pareja-novios-disfrutando-momentos-romanticos-concepto-amor-relacion-juntos-familia-joven_217236-15412.jpg?w=2000" alt="Momento 3" loading="lazy">
+        <span class="slide-caption">Risas compartidas 🤍</span>
+    </div>
+    <div class="gallery-slide">
+        <img src="https://img.magnific.com/fotos-premium/fotografia-parejas-disfrutando-momentos-romanticos-entornos-playa_883586-18912.jpg" alt="Momento 4" loading="lazy">
+        <span class="slide-caption">¡El gran paso! 💍</span>
+    </div>
+</div>
+        
+        <div class="gallery-hint">← Desliza para ver más →</div>
+    </div>
+</section>
+
+    <!-- =================================================
+         CONFIRMACIÓN DE ASISTENCIA
+    ================================================== -->
+    <section id="rsvp" class="scroll-reveal">
+        <div class="rsvp-content">
+            <h2 class="section-title">Confirmar Asistencia</h2>
+            <p>Tu presencia es lo más importante para nosotros. Por favor, confírmanos antes del 15 de Enero de 2027.</p>
+            <a href="https://wa.me/573118070785?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Ángela%20y%20Walter%20💍" target="_blank" class="btn">
+                Confirmar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+</div> <!-- FIN DE #invitation-content -->
+
+
+
+
+
+
+
+
+
+    <!-- Scripts (Primero el loader, luego la lógica general) -->
+    <script src="js/loader.js"></script>
+    <script src="js/envelope.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
